@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 332" font-family="Arial,sans-serif">
+<rect width="860" height="332" rx="16" fill="#eff5f2"/>
+<text x="430" y="32" font-size="21" fill="#1a343b" text-anchor="middle">“Push blue”   ·   identical starting positions</text>
+<text x="219" y="62" font-size="16" fill="#1a343b" text-anchor="middle">Red always left in training</text>
+<polyline points="257.73,266.93 258.08,246.95 258.62,224.78 259.31,202.62 260.23,180.46 261.04,158.50 262.55,136.38" fill="none" stroke="#126e62" stroke-width="3"/>
+<circle cx="257.73" cy="266.93" r="8.9" fill="none" stroke="#126e62"/>
+<circle cx="262.55" cy="136.38" r="8.9" fill="#126e62" stroke="#126e62"/>
+<polyline points="281.71,158.36 281.71,158.36 281.71,158.36 281.71,158.36 281.71,158.36 283.72,157.49 285.03,156.93" fill="none" stroke="#c44237" stroke-width="3"/>
+<circle cx="281.71" cy="158.36" r="13.4" fill="none" stroke="#c44237"/>
+<circle cx="285.03" cy="156.93" r="13.4" fill="#c44237" stroke="#c44237"/>
+<text x="285.03" y="160.93" font-size="12" fill="white" text-anchor="middle">R</text>
+<polyline points="123.58,115.57 123.58,115.57 123.58,115.57 123.58,115.57 123.58,115.57 123.58,115.57 123.58,115.57" fill="none" stroke="#275eb7" stroke-width="3"/>
+<circle cx="123.58" cy="115.57" r="13.4" fill="none" stroke="#275eb7"/>
+<circle cx="123.58" cy="115.57" r="13.4" fill="#275eb7" stroke="#275eb7"/>
+<text x="123.58" y="119.57" font-size="12" fill="white" text-anchor="middle">B</text>
+<text x="219" y="306" font-size="18" fill="#a04428" text-anchor="middle">Wrong puck</text>
+<text x="641" y="62" font-size="16" fill="#1a343b" text-anchor="middle">Balanced training</text>
+<polyline points="679.73,266.93 664.77,253.69 648.76,238.34 633.58,222.17 619.14,205.34 604.95,188.30 590.96,171.08 576.94,153.90 563.39,136.35 552.18,120.27 540.87,104.19" fill="none" stroke="#126e62" stroke-width="3"/>
+<circle cx="679.73" cy="266.93" r="8.9" fill="none" stroke="#126e62"/>
+<circle cx="540.87" cy="104.19" r="8.9" fill="#126e62" stroke="#126e62"/>
+<polyline points="703.71,158.36 703.71,158.36 703.71,158.36 703.71,158.36 703.71,158.36 703.71,158.36 703.71,158.36 703.71,158.36 703.71,158.36 703.71,158.36 703.71,158.36" fill="none" stroke="#c44237" stroke-width="3"/>
+<circle cx="703.71" cy="158.36" r="13.4" fill="none" stroke="#c44237"/>
+<circle cx="703.71" cy="158.36" r="13.4" fill="#c44237" stroke="#c44237"/>
+<text x="703.71" y="162.36" font-size="12" fill="white" text-anchor="middle">R</text>
+<polyline points="545.58,115.57 545.58,115.57 545.58,115.57 545.58,115.57 545.58,115.57 545.58,115.57 545.58,115.57 545.58,115.57 545.58,115.57 536.38,104.38 523.31,90.28" fill="none" stroke="#275eb7" stroke-width="3"/>
+<circle cx="545.58" cy="115.57" r="13.4" fill="none" stroke="#275eb7"/>
+<circle cx="523.31" cy="90.28" r="13.4" fill="#275eb7" stroke="#275eb7"/>
+<text x="523.31" y="94.28" font-size="12" fill="white" text-anchor="middle">B</text>
+<text x="641" y="306" font-size="18" fill="#126e62" text-anchor="middle">Success</text>
+<path d="M430 54V310" stroke="#bbcfc6"/>
+</svg>

@@ -1,0 +1,42 @@
+{
+  "python": "3.12.16",
+  "torch": "2.8.0",
+  "numpy": "2.2.6",
+  "mujoco": "3.3.7",
+  "cpu": "arm64",
+  "seeds": [
+    7,
+    17,
+    37
+  ],
+  "epochs": 24,
+  "mixes": [
+    0,
+    10,
+    50
+  ],
+  "train_layouts": 200,
+  "test_layouts": 150,
+  "train_seed": 184,
+  "test_seed": 9012,
+  "permutation_seed": 69,
+  "dynamics_train_seed": 432,
+  "dynamics_test_seed": 987,
+  "demos": 400,
+  "demonstration_transitions": 2759,
+  "goal_m": 0.03,
+  "distractor_limit_m": 0.005,
+  "horizon": 16,
+  "train_sha256": {
+    "0": "93cfc8ebdadba70493dce77018a41a3fb30b71af5f66e429ab24ebc935edd798",
+    "10": "3b59da76f0a9b809b3570bff16a6893fc3366c3f18c4b49a0e7ffd733bfbad31",
+    "50": "a07683ef78f26b11a592edd16c62bc907479333c433186d92afa8d6551b89816"
+  },
+  "code_sha256": {
+    "run.py": "88fdd7e35e4a97a548538614c2d1257458a419432327b7f08cae1d16b51ca609",
+    "policy.py": "28e61a631661d49e0657bb3665ff2ff59b4bba7ff848a43f8a4110743b1b63e9",
+    "table.py": "3cd8dd02dbd0c83f2fcf126454450b1f8d89e292252f9265f64ed128168450c3",
+    "dynamics.py": "93f91aa3c119bf2a196bb2bb07eb5cb5575a98c1dcc8dfdd37f3634d71c8b349",
+    "table.xml": "477f402b4db7d58e443959a6f69d8dcf1b78daa4b2c0320d33bfd21c998b2acb"
+  }
+}

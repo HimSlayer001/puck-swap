@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Puck Swap · Policy replays</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6f4;color:#152f37;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(960px,93vw);margin:30px auto 50px}header,.bar,.line,.transport{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line{justify-content:space-between}header{padding-bottom:13px;border-bottom:1px solid #bccbc7;font-size:13px}
+header b{letter-spacing:.13em;color:#126e62}a{color:#146558;text-underline-offset:3px}h1{margin:22px 0 4px;font-size:clamp(29px,4vw,42px);letter-spacing:-.04em;line-height:1.15}
+h2{font-size:21px;letter-spacing:-.02em;margin:21px 0 5px}p{margin:5px 0 15px;color:#415861}button,select{font:inherit;font-size:14px;font-weight:600;cursor:pointer;background:white;color:inherit;border:1px solid #c0cfcd;border-radius:8px;min-height:36px;padding:6px 12px}
+button:hover,select:hover{border-color:#168575}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #efa233}
+label{font-size:13px;font-weight:600;color:#435860}select{margin-left:4px;color:#12343c}
+#play{background:#12594f;color:#fff;min-width:92px;border-color:transparent}.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:15px}
+article{background:white;overflow:hidden;border-radius:15px;border:1px solid #d5e1de}
+.line{padding:12px 15px 9px;font-size:16px;font-weight:650;letter-spacing:-.01em}.line span{font-size:12px;border-radius:6px;background:#e9f0f2;padding:4px 9px}
+span.bad{background:#ffede4;color:#a63f1d}span.good{background:#d8f4e6;color:#135e47}
+svg{display:block;width:100%;background:#e6eeeb}article footer{padding:9px 15px;color:#46636c;font-size:13px;font-variant-numeric:tabular-nums}
+.transport{margin:14px 0 7px}.transport input{min-width:70px;flex:1;accent-color:#177365}
+output{font-size:14px;font-variant-numeric:tabular-nums;color:#36535a}.note{font-size:14px;color:#49636a}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}th,td{border-bottom:1px solid #ccd9d5;text-align:right;padding:9px 10px}th:first-child,td:first-child{text-align:left}th{font-size:13px;color:#385960}tr:last-child td{background:#dfefe8;font-weight:600}
+@media(max-width:660px){main{margin-top:16px}.cards{grid-template-columns:1fr;gap:8px}.bar{gap:8px}.line{padding:7px 12px;font-size:14px}article svg{max-height:230px}th,td{padding:7px 4px;font-size:13px}.transport{position:sticky;bottom:0;background:#f4f6f4;padding:8px 0;gap:5px}#play{min-width:72px}header{font-size:12px}article footer{padding:5px 10px}}
+</style>
+<main>
+<header><b>PUCK SWAP &nbsp; / &nbsp; MUJOCO</b><a href="https://github.com/HimSlayer001/puck-swap">Code and results ↗</a></header>
+<h1>Did the robot learn the color?</h1>
+<p>Give two policies the same command. Swap the pucks to see whether the pusher follows the color or the position.</p>
+<div class="bar">
+<label>Command<select id="command"><option value="1">Push blue</option><option value="0">Push red</option></select></label>
+<label>Red puck<select id="side"><option value="1">Right</option><option value="0">Left</option></select></label>
+<label>Scene<select id="scene"></select></label>
+<button id="reset">Wrong puck example</button><button id="hard">Balanced failure</button>
+</div>
+<div class="cards">
+<article><div class="line">Red always left in training<span id="s0"></span></div><svg viewBox="0 0 480 340" id="v0" role="img" aria-label="Replay for the policy trained with red always left"></svg><footer id="f0"></footer></article>
+<article><div class="line">Balanced training<span id="s50"></span></div><svg viewBox="0 0 480 340" id="v50" role="img" aria-label="Replay for the policy trained on both arrangements equally"></svg><footer id="f50"></footer></article>
+</div>
+<div class="transport"><button id="play">Replay</button><input id="step" type="range" min="0" step="1" aria-label="Simulation step"><output id="clock"></output></div>
+<p class="note">The green dot is the pusher. The dashed ring marks the requested puck’s start. Move it at least 30 mm while keeping the other puck within 5 mm of its start. Replays use recorded positions from seed 7, sampled every 100 ms.</p>
+<h2>How often did the robot succeed?</h2>
+<table><thead><tr><th>Red on right in training</th><th>Test red left</th><th>Test red right</th><th>All four trials</th></tr></thead><tbody>__TABLE__</tbody></table>
+<p class="note">Each training mix uses 400 demonstrations. Each test uses 150 unseen layouts, two color arrangements and both instructions across three training seeds. The last column counts a layout as solved only when all four trials succeed for the same seed.</p>
+</main>
+<script type="application/json" id="paths">__TRACES__</script>
+<script>
+const el=id=>document.getElementById(id), paths=JSON.parse(el('paths').textContent);
+const statusText={success:'Success',wrong:'Wrong puck',exit:'Left workspace',timeout:'Time limit'};
+const colors=['#0b6859','#c44237','#275eb7'], scene=el('scene'), side=el('side'), cmd=el('command'), step=el('step');
+for(let i=0;i<150;i++)scene.add(new Option(String(i).padStart(3,'0'),i));
+const get=m=>paths[[scene.value,m,side.value,cmd.value].join('/')];
+let timer;
+function draw(m,t){
+ const {path,status}=get(m), last=path.length-1, j=Math.min(last,t), row=path[j], start=path[0];
+ const point=p=>[240+p[0]*413,170-p[1]*413];
+ const dot=(p,r,c,extra='')=>{let [a,b]=point(p);return '<circle cx="'+a+'" cy="'+b+'" r="'+r+'" fill="'+c+'" '+extra+'/>'};
+ const line=path.slice(0,j+1).map(p=>point(p[0]).join(',')).join(' ');
+ let marks='<defs><pattern id="grid'+m+'" width="20.65" height="20.65" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#b1c6bf"/></pattern></defs><rect width="480" height="340" fill="url(#grid'+m+')"/>';
+ marks+='<rect x="99.58" y="29.58" width="280.84" height="280.84" rx="4" fill="none" stroke="#92aaa3" stroke-dasharray="5 4"/>';
+ marks+=dot(start[1+Number(cmd.value)],16,'none','stroke="#394d50" stroke-width="1.4" stroke-dasharray="4 3"');
+ marks+='<polyline points="'+line+'" stroke="#0b6859" stroke-width="3" fill="none" stroke-linejoin="round"/>';
+ for(let k of [1,2,0]){
+    const [a,b]=point(row[k]);
+    marks+=dot(start[k],k===0?4:10,'none','stroke="'+colors[k]+'" stroke-opacity=".50"');
+    marks+=dot(row[k],k===0?6.6:10,colors[k],'stroke="white" stroke-width="1.2"');
+    if(k)marks+='<text x="'+a+'" y="'+(b+3.4)+'" font-size="10" text-anchor="middle" fill="#fff" font-weight="bold">'+(k===1?'R':'B')+'</text>';
+ }
+ el('v'+m).innerHTML=marks;
+ const badge=el('s'+m);badge.textContent=j===last?statusText[status]:'Step '+j;
+ badge.className=j<last?'':status==='success'?'good':'bad';
+ const mm=k=>(1000*Math.hypot(row[k][0]-start[k][0],row[k][1]-start[k][1])).toFixed(1);
+ el('f'+m).textContent='Red '+mm(1)+' mm   ·   Blue '+mm(2)+' mm   ·   '+j+(j===1?' action':' actions');
+}
+function show(){const t=Number(step.value); for(let m of [0,50])draw(m,t); el('clock').textContent=(t/10).toFixed(1)+' / '+(step.max/10).toFixed(1)+' s'}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='Replay'}
+function load(){stop();step.max=Math.max(get(0).path.length,get(50).path.length)-1;step.value=step.max;show()}
+function pick(i,c){scene.value=i;cmd.value=c;side.value=1;load()}
+el('play').onclick=()=>{
+ if(timer){stop();el('play').textContent='Continue';return}
+ if(step.value===step.max)step.value=0;
+ show();el('play').textContent='Pause';
+ timer=setInterval(()=>{step.value=Number(step.value)+1;show();if(step.value===step.max)stop()},240)
+};
+for(const input of [cmd,side,scene])input.onchange=load;
+el('reset').onclick=()=>pick(18,1);el('hard').onclick=()=>pick(2,0);
+step.oninput=()=>{stop();show()};pick(18,1);
+</script>
+</html>

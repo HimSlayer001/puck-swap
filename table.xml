@@ -1,0 +1,29 @@
+<mujoco model="Puck Swap">
+  <option gravity="0 0 0" timestep="0.0025" integrator="implicitfast"/>
+  <!-- Planar sliders. Joint damping approximates drag on the tabletop. -->
+  <default>
+    <joint type="slide" damping="1.3"/>
+    <geom type="sphere" mass="0.05" friction="0.05" solref="0.008 1"/>
+  </default>
+  <worldbody>
+    <body name="tip">
+      <joint name="x" axis="1 0 0" damping="0.1"/>
+      <joint name="y" axis="0 1 0" damping="0.1"/>
+      <geom size="0.016" mass="0.10" rgba="0 1 0 1"/>
+    </body>
+    <body name="red">
+      <joint axis="1 0 0"/>
+      <joint axis="0 1 0"/>
+      <geom size="0.024" rgba="1 0 0 1"/>
+    </body>
+    <body name="blue">
+      <joint axis="1 0 0"/>
+      <joint axis="0 1 0"/>
+      <geom size="0.024" rgba="0 0 1 1"/>
+    </body>
+  </worldbody>
+  <actuator>
+    <velocity joint="x" kv="10" ctrlrange="-0.4 0.4"/>
+    <velocity joint="y" kv="10" ctrlrange="-0.4 0.4"/>
+  </actuator>
+</mujoco>
